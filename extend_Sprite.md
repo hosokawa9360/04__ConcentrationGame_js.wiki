@@ -6,7 +6,7 @@
 `ctor:function() {`  
 `this._super();`  
 `this.initWithFile(res.cover_png);`  
-//イベントマネージャにイベントリスナーを追加     `cc.eventManager.addListener(listener.clone(),this);`     //addListener メソッドで使用した変数に合わせてlistenerを定義している  
+//イベントマネージャにイベントリスナーを追加     `cc.eventManager.addListener(listener.clone(),this);`     //addListener メソッドで使用した変数に合わせてlistenerを定義している  ** ※補足説明参照 **  
 }, });  
 
 //listnerの宣言  
@@ -60,7 +60,16 @@ onTouchBegan: function (touch, event) {
 
 `var console_label;`
 
+
+####(補足説明)   ` listener.clone()　`について  
+` cc.eventManager.addListener( ** listener.clone() ,this); `  
+イベントリスナーは１度しか追加することができません。イベントリスナーに登録フラグを設定し、フラグがすでに設定されている場合には、再度イベントリスナを登録できない仕組みになっています。  
+そこで、clone（） を用いてリスナーを複製し、各タイルに独自のリスナを持たせています。  
+
+
 ####　まとめ
 1. 各タイルは、タッチまたはクリックアクションを検出し、タイルの内側または外部かを判断する2\. タッチ／クリックによるタイルの相対座標を取得する
 2. これらの座標がタイルの内側にあるかどうかを参照する
 3. もしクリックまたは、タッチされていれば、タイルがクリックされたことを伝えることができる
+
+[]()

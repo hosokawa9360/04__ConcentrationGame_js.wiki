@@ -6,7 +6,8 @@
 `ctor:function() {`  
 `this._super();`  
 `this.initWithFile(res.cover_png);`  
-//イベントマネージャにイベントリスナーを追加     `cc.eventManager.addListener(listener.clone(),this);`     //addListener メソッドで使用した変数に合わせてlistenerを定義している  ** ※補足説明参照 **  
+//イベントマネージャにイベントリスナーを追加     `cc.eventManager.addListener(listener.clone(),this);`  
+//addListener メソッドで使用した変数に合わせてlistenerを定義している  ** ※補足説明参照 **  
 }, });  
 
 //listnerの宣言  
@@ -22,11 +23,13 @@ onTouchBegan: function (touch, event) {
    var target = event.getCurrentTarget();  
    //クリックされたターゲットを返している  
 
-   `** var location = target.convertToNodeSpace(touch.getLocation());`     //touch.getLocation() タッチまたはクリック時のゲーム内の座標を取得することができる**  
+   `var location = target.convertToNodeSpace(touch.getLocation());`  
+//touch.getLocation() タッチまたはクリック時のゲーム内の座標を取得することができる  
 
    //convertToNodeSpace タイル地震からの相対座標に変換する これにより、タイルを基準とした座標となる  
 
-   `var targetSize = target.getContentSize();`     //target.getContentSize ターゲットの幅と高さを返す この場合はタイル
+   `var targetSize = target.getContentSize();`     
+//target.getContentSize ターゲットの幅と高さを返す この場合はタイル
 
    `var targetRectangle = cc.rect(0, 0, targetSize.width, targetSize.height);`  
    //cc.rect はタイルと同じ大きさの矩形を定義、クリックがこの矩形の中にあったかどうか知ることができるようになる  

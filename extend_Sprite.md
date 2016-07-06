@@ -61,7 +61,7 @@ onTouchBegan: function (touch, event) {
 `var console_label;`
 
 
-####(補足説明)   ` listener.clone()　`について  
+####(補足説明)   ` listener.clone()　` について  
 ` cc.eventManager.addListener( ** listener.clone() ,this); `  
 イベントリスナーは１度しか追加することができません。イベントリスナーに登録フラグを設定し、フラグがすでに設定されている場合には、再度イベントリスナを登録できない仕組みになっています。  
 そこで、clone（） を用いてリスナーを複製し、各タイルに独自のリスナを持たせています。  
